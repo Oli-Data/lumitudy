@@ -7,7 +7,12 @@ export const metadata = {
     template: 'Lumitudy · %s',
   },
   description: 'A brighter way to study. Turn textbook chapters into flashcards, quizzes, and shared study sessions with Lumitudy by CO³ Labs.',
-  icons: { icon: '/favicon.svg' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', type: 'image/x-icon' },
+      { url: '/favicon.svg?v=big-tudi', type: 'image/svg+xml', sizes: 'any' },
+    ],
+  },
 }
 
 export const viewport = { themeColor: '#f5f6ed' }
