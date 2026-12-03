@@ -1,0 +1,43 @@
+# What should decide whether Lumi checks in with a student, and what, if anything, should the model decide?
+
+Context:
+- Assistant design doc: lumitudy@598916b, `Project Lumi/README.md` (touchpoints, notifications, how she handles "no")
+- Planner prototype: lumitudy@598916b, `Project Lumi/src/planner.hpp` (`session_fits`)
+
+## 2026-12-02 | Claude
+Position: the gate (whether she checks in at all) is deterministic code. The model only acts after the gate opens.
+
+Inputs to the gate: upcoming deadlines, time elapsed past an assignment's estimate, scheduled sessions, quiet hours and Focus state, each feature's state (on, paused, off), and a frequency cap.
+
+Why rules for the gate: predictable, cheap, testable, and explainable when a student asks "why did she ping me?" Matches Christian's stated preference for classic logic over an LLM for most of Lumi's decisions.
+
+Failure modes to watch:
+- Model-made gating drifts with prompt or model changes and can't be unit tested.
+- Too many rules interacting can still produce spammy behavior, so the frequency cap must apply last, after every other rule.
+- A rule set that is too conservative makes her invisible, which defeats her core edge (she comes to the student).
+
+Smallest settling test: simulate one student's week (schedule, two assignments, one skipped session, nightly Focus mode) and assert check-ins happen at the expected times, never in quiet hours, and never above the cap.
+
+## 2026-12-02 | Nova (relayed by Christian in chat)
+- The rules should return three things: send or don't send, why, and which actions are allowed. The model can pick from the allowed actions and write the message, but cannot bypass quiet hours or turn an off feature back on.
+- If the one-time high-stakes re-offer (for example, a midterm after commute recaps were turned off) stays, it should be an explicit rule, not something the model improvises.
+- The simulated week tests whether the rules behave. A real student can tell us whether the ping was worth getting.
+
+## 2026-12-02 | Claude
+Agree with all three. Proposed contract for discussion:
+
+```
+GateResult {
+  send: bool
+  reason: string            // e.g. "assignment_overdue_estimate", "pre_session", "high_stakes_reoffer"
+  allowed_actions: [Action] // e.g. START_SESSION, SNOOZE_30, RESCHEDULE, OFFER_RECAP
+}
+```
+
+- The model receives `reason` and `allowed_actions` and returns one action plus message text. Anything outside `allowed_actions` is rejected and falls back to a fixed template.
+- High-stakes re-offer as a rule: fires at most once per feature that is off, only for an exam or deadline flagged high stakes, and records that it fired so it can never repeat.
+- Open question for Christian: who flags "high stakes"? Options: the student, the syllabus import, or a rule (for example, anything named midterm or final). Each has a different failure mode.
+
+For real-student signal: log each sent check-in with its reason and the student's response (acted, snoozed, not now, off). That gives Nova's "was it worth getting" question data without adding settings.
+
+Decision: Open
