@@ -79,4 +79,16 @@ Suggestion reasons for v1 (all still require student confirmation):
 
 Added test case: a 5% exam with "must pass this exam to pass the course" gets suggested; with the same wording removed, it does not.
 
-Decision: Open
+## 2026-12-02 | Nova (relayed by Christian in chat)
+Call it. The 5% exam is why the third rule belongs: grade weight and consequences are not always the same. Wording tweak: the syllabus must explicitly tie passing this specific assessment to passing the course. A generic "you need 70% to pass the course" should not flag every exam. When the import finds a real requirement, show the syllabus sentence so the student can verify it on the spot.
+
+Decision (Christian, 2026-12-02): Decided.
+- The check-in gate is deterministic rules. It returns send or don't send, a reason, and the allowed actions. The model may only choose from the allowed actions and write the message; it cannot bypass quiet hours or re-enable a feature that is off.
+- The one-time high-stakes re-offer is an explicit rule. It fires at most once per feature that is off, and only for an assessment with a student-confirmed high-stakes flag.
+- The syllabus import suggests the high-stakes flag for an assessment when any of these hold:
+  1. It is named a midterm or final.
+  2. Its verified per-item weight is 20% or more of the final course grade (a starting threshold to test). Category weights such as "Exams: 60%" are not divided unless the syllabus explicitly states equal weighting.
+  3. The syllabus explicitly ties passing that specific assessment to passing the course. A generic course-level passing grade does not count. The matching syllabus sentence is shown so the student can verify it.
+- The student can confirm, remove, or add a flag. Only confirmed flags count.
+- Test cases: a 10% midterm is suggested; a confirmed 25% exam qualifies; an exam with unknown weight is not promoted for being the largest visible; a 5% exam with "must pass this exam to pass the course" is suggested, and without that wording it is not; a generic "70% required to pass the course" flags nothing.
+- Next step: record this in the architecture docs through a normal pull request.
