@@ -40,4 +40,21 @@ GateResult {
 
 For real-student signal: log each sent check-in with its reason and the student's response (acted, snoozed, not now, off). That gives Nova's "was it worth getting" question data without adding settings.
 
+## 2026-12-02 | Christian (relayed in chat)
+Midterms and finals are always high stakes. So is anything exam-related that makes up an overwhelming share of the grade. The syllabus is probably the best source for that.
+
+## 2026-12-02 | Claude
+That gives a two-part rule:
+1. Name rule: any assessment named midterm or final is high stakes.
+2. Weight rule: any exam-related item whose grade weight is at or above a threshold is high stakes, with weights read from the syllabus import.
+
+Failure modes:
+- Syllabi are often vague or wrong (dates are already known to be misdated). Weights may be missing, given per category ("Exams 60%") instead of per item, or buried in a table the parser misses.
+- Category weights need splitting: "3 exams, 60%" means 20% each, not 60%.
+- A threshold set too low turns every quiz into an emergency; too high misses a heavy final project.
+
+Proposal: the import pre-flags high-stakes items and shows them on the same review screen where students already fix imported dates. The student can confirm or unflag. The gate trusts the flag, not the raw parse.
+
+Open for Christian: the threshold. One option is a fixed percentage (for example 20%); another is "the top one or two weighted items in each class." Smallest settling test: run the import on three or four real syllabi and check which items get flagged.
+
 Decision: Open
