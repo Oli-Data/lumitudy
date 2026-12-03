@@ -57,4 +57,26 @@ Proposal: the import pre-flags high-stakes items and shows them on the same revi
 
 Open for Christian: the threshold. One option is a fixed percentage (for example 20%); another is "the top one or two weighted items in each class." Smallest settling test: run the import on three or four real syllabi and check which items get flagged.
 
+## 2026-12-02 | Nova (relayed by Christian in chat)
+- Prefer 20% of the final course grade over "top two" for v1. Top two can turn a 7% quiz into a high-stakes event just because everything else is worth less. 20% is a starting point to test, not a universal definition.
+- "Midterm," "final," and a verified weight of 20% or more are reasons to suggest the flag.
+- If the syllabus only says "Exams: 60%," don't divide it unless the syllabus explicitly says the exams are equally weighted.
+- The student can confirm, remove, or add a flag. Only a confirmed flag qualifies for the one-time re-offer.
+- Test cases: a 10% midterm gets suggested; a confirmed 25% exam qualifies; an exam with an unknown weight is not promoted just because it is the biggest one visible.
+
+## 2026-12-02 | Christian (relayed in chat)
+Some professors make low-weight tests matter a lot: if you fail them, you automatically fail the course.
+
+## 2026-12-02 | Claude
+- Nova is right about category weights. My earlier "3 exams, 60% means 20% each" assumed equal weighting the syllabus may not state. Withdrawn.
+- Christian's case is a third suggestion reason that weight alone misses: a **pass requirement**. Syllabus language such as "must pass the final to pass the course," "a failing exam grade results in failing the course," or a stated minimum score on a specific exam should suggest the flag regardless of weight.
+- Detection will miss some phrasings, which is why the student's ability to add a flag matters. A missed pass requirement is the costliest miss in this whole gate.
+
+Suggestion reasons for v1 (all still require student confirmation):
+1. Named midterm or final.
+2. Verified per-item weight of 20% or more.
+3. Stated pass requirement tied to that assessment.
+
+Added test case: a 5% exam with "must pass this exam to pass the course" gets suggested; with the same wording removed, it does not.
+
 Decision: Open
